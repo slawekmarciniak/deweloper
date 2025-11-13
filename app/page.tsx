@@ -237,6 +237,8 @@ const getStatusLabel = (status: ApartmentStatus): { label: string; className: st
   }
 };
 
+const primaryButtonClass = "inline-flex items-center justify-center rounded-full bg-emerald-400/90 px-5 py-2 text-sm font-semibold text-slate-950 shadow-md shadow-emerald-500/20 transition hover:bg-emerald-300/90 hover:-translate-y-0.5 active:translate-y-0";
+
 const DeveloperOfferPage: React.FC = () => {
   const { hero, investment, apartments, contact, developer } = SITE_CONFIG;
 
@@ -347,7 +349,7 @@ const DeveloperOfferPage: React.FC = () => {
 
           <button
             onClick={() => scrollToSection('contact')}
-            className="hidden rounded-full bg-emerald-400 px-4 py-1.5 text-xs font-semibold text-slate-950 shadow-lg shadow-emerald-500/30 transition hover:-translate-y-0.5 hover:bg-emerald-300 active:translate-y-0 md:inline-flex"
+            className={`hidden md:inline-flex ${primaryButtonClass}`}
           >
             Umów spotkanie
           </button>
@@ -372,7 +374,7 @@ const DeveloperOfferPage: React.FC = () => {
             <div className="mt-2 flex flex-wrap gap-4">
               <button
                 onClick={() => scrollToSection('apartments')}
-                className="rounded-full bg-emerald-400 px-5 py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/30 transition hover:-translate-y-0.5 hover:bg-emerald-300 active:translate-y-0"
+                className={primaryButtonClass}
               >
                 Zobacz dostępne mieszkania
               </button>
@@ -698,7 +700,7 @@ const DeveloperOfferPage: React.FC = () => {
                 <div className="flex flex-wrap items-center gap-3">
                   <button
                     type="submit"
-                    className="inline-flex items-center justify-center rounded-full bg-emerald-400 px-5 py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/30 transition hover:-translate-y-0.5 hover:bg-emerald-300 active:translate-y-0"
+                    className={primaryButtonClass}
                   >
                     Wyślij wiadomość
                   </button>
