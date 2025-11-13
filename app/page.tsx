@@ -74,6 +74,38 @@ interface DeveloperSiteConfig {
   };
 }
 
+/**
+ * PROSTE „GLOBALNE” KOLORY / KLASY
+ * (łatwe do wyniesienia do osobnego theme/configu)
+ */
+
+const COLOR_PAGE_BG = 'bg-slate-800';
+const COLOR_PAGE_TEXT = 'text-slate-50';
+
+const COLOR_HEADER_BG = 'bg-slate-800/80';
+const COLOR_HEADER_BORDER = 'border-slate-700/60';
+
+const COLOR_CARD_BG = 'bg-slate-800/80';
+const COLOR_CARD_BORDER = 'border-slate-700/70';
+
+const COLOR_TABLE_BG = 'bg-slate-900/80';
+const COLOR_TABLE_HEADER_BG = 'bg-slate-900/90';
+const COLOR_TABLE_ROW_EVEN = 'bg-slate-900/60';
+const COLOR_TABLE_ROW_ODD = 'bg-slate-800/60';
+
+const COLOR_FOOTER_BG = 'bg-slate-900/90';
+const COLOR_FOOTER_BORDER = 'border-slate-700/60';
+
+const GRADIENT_OVERLAY =
+  'bg-[radial-gradient(circle_at_top,_#64748b33,_transparent_60%),radial-gradient(circle_at_bottom,_#0f172a66,_transparent_55%)]';
+
+// generyczny, spokojny „primary” (zielony, ale bez agresywnego glow / ruchu)
+const primaryButtonClass =
+  'inline-flex items-center justify-center rounded-full bg-emerald-400 px-5 py-2 text-sm font-semibold text-slate-900 shadow-md shadow-emerald-500/15 transition hover:bg-emerald-300';
+
+const smallPrimaryButtonClass =
+  'inline-flex items-center justify-center rounded-full bg-emerald-400 px-4 py-1.5 text-xs font-semibold text-slate-900 shadow-md shadow-emerald-500/15 transition hover:bg-emerald-300';
+
 const SITE_CONFIG: DeveloperSiteConfig = {
   developer: {
     name: 'NovaDom Development',
@@ -226,18 +258,28 @@ const formatCurrency = (value: number): string =>
 const formatDate = (iso: string): string =>
   new Date(iso).toLocaleDateString('pl-PL');
 
-const getStatusLabel = (status: ApartmentStatus): { label: string; className: string } => {
+const getStatusLabel = (
+  status: ApartmentStatus
+): { label: string; className: string } => {
   switch (status) {
     case 'available':
-      return { label: 'Dostępne', className: 'bg-emerald-500/10 text-emerald-600 border-emerald-500/30' };
+      return {
+        label: 'Dostępne',
+        className:
+          'bg-emerald-500/10 text-emerald-600 border-emerald-500/30',
+      };
     case 'reserved':
-      return { label: 'Zarezerwowane', className: 'bg-amber-500/10 text-amber-600 border-amber-500/30' };
+      return {
+        label: 'Zarezerwowane',
+        className: 'bg-amber-500/10 text-amber-600 border-amber-500/30',
+      };
     case 'sold':
-      return { label: 'Sprzedane', className: 'bg-rose-500/10 text-rose-600 border-rose-500/30' };
+      return {
+        label: 'Sprzedane',
+        className: 'bg-rose-500/10 text-rose-600 border-rose-500/30',
+      };
   }
 };
-
-const primaryButtonClass = "inline-flex items-center justify-center rounded-full bg-emerald-400/90 px-5 py-2 text-sm font-semibold text-slate-950 shadow-md shadow-emerald-500/20 transition hover:bg-emerald-300/90 hover:-translate-y-0.5 active:translate-y-0";
 
 const DeveloperOfferPage: React.FC = () => {
   const { hero, investment, apartments, contact, developer } = SITE_CONFIG;
@@ -302,17 +344,21 @@ const DeveloperOfferPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 text-slate-50">
-      <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_top,_#22c55e33,_transparent_60%),radial-gradient(circle_at_bottom,_#0ea5e933,_transparent_55%)]" />
+    <div className={`min-h-screen ${COLOR_PAGE_BG} ${COLOR_PAGE_TEXT}`}>
+      <div className={`pointer-events-none fixed inset-0 -z-10 ${GRADIENT_OVERLAY}`} />
 
-      <header className="sticky top-0 z-40 border-b border-white/5 bg-slate-900/80 backdrop-blur">
+      <header
+        className={`sticky top-0 z-40 border-b ${COLOR_HEADER_BORDER} ${COLOR_HEADER_BG} backdrop-blur`}
+      >
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
           <div
             className="flex cursor-pointer items-center gap-2"
             onClick={() => scrollToSection('hero')}
           >
             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-500/15 ring-1 ring-emerald-400/40">
-              <span className="text-sm font-semibold text-emerald-300">ND</span>
+              <span className="text-sm font-semibold text-emerald-300">
+                ND
+              </span>
             </div>
             <div className="leading-tight">
               <div className="text-xs font-medium uppercase tracking-[0.2em] text-emerald-300">
@@ -349,7 +395,7 @@ const DeveloperOfferPage: React.FC = () => {
 
           <button
             onClick={() => scrollToSection('contact')}
-            className={`hidden md:inline-flex ${primaryButtonClass}`}
+            className={`hidden md:inline-flex ${smallPrimaryButtonClass}`}
           >
             Umów spotkanie
           </button>
@@ -357,7 +403,11 @@ const DeveloperOfferPage: React.FC = () => {
       </header>
 
       <main className="mx-auto max-w-6xl px-4 pb-16">
-        <section id="hero" className="grid gap-10 py-12 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.2fr)] md:py-16">
+        {/* HERO */}
+        <section
+          id="hero"
+          className="grid gap-10 py-12 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1.2fr)] md:py-16"
+        >
           <div className="flex flex-col justify-center gap-6">
             <span className="inline-flex w-fit items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.2em] text-emerald-200">
               <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
@@ -367,7 +417,7 @@ const DeveloperOfferPage: React.FC = () => {
             <h1 className="text-balance text-3xl font-semibold leading-tight sm:text-4xl md:text-5xl">
               {hero.title}
             </h1>
-            <p className="max-w-xl text-sm text-slate-300 sm:text-base">
+            <p className="max-w-xl text-sm text-slate-200 sm:text-base">
               {hero.subtitle}
             </p>
 
@@ -380,13 +430,15 @@ const DeveloperOfferPage: React.FC = () => {
               </button>
               <button
                 onClick={() => scrollToSection('investment')}
-                className="rounded-full border border-white/10 px-5 py-2 text-sm font-semibold text-slate-100 transition hover:border-emerald-400/50 hover:bg-white/5"
+                className="rounded-full border border-slate-600 px-5 py-2 text-sm font-semibold text-slate-50 transition hover:border-emerald-400/60 hover:bg-white/5"
               >
                 Poznaj inwestycję
               </button>
             </div>
 
-            <dl className="mt-4 grid grid-cols-3 gap-3 rounded-2xl border border-white/5 bg-slate-900/60 p-3 text-xs sm:text-sm">
+            <dl
+              className={`mt-4 grid grid-cols-3 gap-3 rounded-2xl border ${COLOR_CARD_BORDER} ${COLOR_CARD_BG} p-3 text-xs sm:text-sm`}
+            >
               {hero.highlightStats.map((stat) => (
                 <div key={stat.label} className="flex flex-col gap-0.5">
                   <dt className="text-[11px] uppercase tracking-[0.18em] text-slate-400">
@@ -400,7 +452,9 @@ const DeveloperOfferPage: React.FC = () => {
             </dl>
           </div>
 
-          <div className="relative h-[260px] overflow-hidden rounded-3xl border border-white/5 bg-slate-900/70 shadow-2xl shadow-black/40 sm:h-[320px] md:h-[380px]">
+          <div
+            className={`relative h-[260px] overflow-hidden rounded-3xl border ${COLOR_CARD_BORDER} ${COLOR_CARD_BG} shadow-2xl shadow-black/40 sm:h-[320px] md:h-[380px]`}
+          >
             {hero.images.map((image, index) => (
               <div
                 key={image.url}
@@ -447,6 +501,7 @@ const DeveloperOfferPage: React.FC = () => {
           </div>
         </section>
 
+        {/* INVESTMENT */}
         <section id="investment" className="scroll-mt-24 py-10 md:py-14">
           <div className="grid gap-10 md:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
             <div className="space-y-5">
@@ -459,13 +514,15 @@ const DeveloperOfferPage: React.FC = () => {
               <p className="text-sm text-slate-200 sm:text-base">
                 {investment.description}
               </p>
-              <p className="text-sm text-slate-300">{investment.completionInfo}</p>
+              <p className="text-sm text-slate-300">
+                {investment.completionInfo}
+              </p>
 
               <ul className="mt-4 grid grid-cols-1 gap-2 text-sm text-slate-200 sm:grid-cols-2">
                 {investment.extraBullets.map((item) => (
                   <li
                     key={item}
-                    className="flex items-start gap-2 rounded-xl border border-white/5 bg-slate-900/70 px-3 py-2"
+                    className={`flex items-start gap-2 rounded-xl border ${COLOR_CARD_BORDER} ${COLOR_CARD_BG} px-3 py-2`}
                   >
                     <span className="mt-1 inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/15 text-[11px] text-emerald-300">
                       ✓
@@ -486,29 +543,36 @@ const DeveloperOfferPage: React.FC = () => {
                 </p>
                 <p className="mt-2 text-xs text-emerald-100/90">
                   Doskonałe połączenie z centrum miasta, w sąsiedztwie terenów
-                  zielonych, szkół, przedszkoli oraz infrastruktury handlowo-usługowej.
+                  zielonych, szkół, przedszkoli oraz infrastruktury
+                  handlowo-usługowej.
                 </p>
               </div>
 
-              <div className="rounded-2xl border border-white/5 bg-slate-900/70 p-4 text-xs text-slate-300">
+              <div
+                className={`rounded-2xl border ${COLOR_CARD_BORDER} ${COLOR_CARD_BG} p-4 text-xs text-slate-300`}
+              >
                 <p className="font-semibold text-slate-100">
                   Dlaczego warto rozważyć tę inwestycję?
                 </p>
                 <p className="mt-2">
-                  Przemyślane układy mieszkań, atrakcyjna lokalizacja oraz wysoki
-                  standard części wspólnych sprawiają, że jest to inwestycja
-                  przyjazna zarówno do życia, jak i jako lokata kapitału pod wynajem.
+                  Przemyślane układy mieszkań, atrakcyjna lokalizacja oraz
+                  wysoki standard części wspólnych sprawiają, że jest to
+                  inwestycja przyjazna zarówno do życia, jak i jako lokata
+                  kapitału pod wynajem.
                 </p>
               </div>
             </div>
           </div>
         </section>
 
+        {/* APARTMENTS */}
         <section id="apartments" className="scroll-mt-24 py-10 md:py-14">
           <div className="mb-6 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div>
-              <h2 className="text-2xl font-semibold md:text-3xl">{apartments.title}</h2>
-              <p className="mt-2 max-w-2xl text-sm text-slate-300">
+              <h2 className="text-2xl font-semibold md:text-3xl">
+                {apartments.title}
+              </h2>
+              <p className="mt-2 max-w-2xl text-sm text-slate-200">
                 {apartments.subtitle}
               </p>
               <p className="mt-1 text-xs text-slate-400">
@@ -516,20 +580,31 @@ const DeveloperOfferPage: React.FC = () => {
               </p>
             </div>
             <div className="flex flex-wrap gap-3 text-xs">
-              <div className="rounded-full border border-white/10 bg-slate-900/70 px-3 py-1 text-slate-200">
+              <div
+                className={`rounded-full border ${COLOR_CARD_BORDER} ${COLOR_CARD_BG} px-3 py-1 text-slate-200`}
+              >
                 Łącznie lokali: {apartments.items.length}
               </div>
-              <div className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-emerald-200">
-                Dostępne: {apartments.items.filter((apt) => apt.status === 'available').length}
+              <div className="rounded-full border border-emerald-500/40 bg-emerald-500/10 px-3 py-1 text-emerald-200">
+                Dostępne:{' '}
+                {
+                  apartments.items.filter(
+                    (apt) => apt.status === 'available'
+                  ).length
+                }
               </div>
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-white/5 bg-slate-900/80 shadow-xl shadow-black/40">
+          <div
+            className={`overflow-hidden rounded-2xl border ${COLOR_CARD_BORDER} ${COLOR_TABLE_BG} shadow-xl shadow-black/40`}
+          >
             <div className="max-h-[460px] overflow-auto">
               <table className="min-w-full text-left text-xs sm:text-sm">
-                <thead className="sticky top-0 z-10 bg-slate-900/95 backdrop-blur">
-                  <tr className="border-b border-white/5 text-[11px] uppercase tracking-[0.16em] text-slate-400">
+                <thead
+                  className={`sticky top-0 z-10 ${COLOR_TABLE_HEADER_BG} backdrop-blur`}
+                >
+                  <tr className="border-b border-slate-700/60 text-[11px] uppercase tracking-[0.16em] text-slate-400">
                     <th className="px-3 py-3 sm:px-4">Lokal</th>
                     <th className="px-3 py-3 sm:px-4">Budynek</th>
                     <th className="px-3 py-3 sm:px-4">Piętro</th>
@@ -539,7 +614,8 @@ const DeveloperOfferPage: React.FC = () => {
                     <th className="px-3 py-3 sm:px-4">Cena brutto</th>
                     <th className="px-3 py-3 sm:px-4">Cena / m²</th>
                     <th className="px-3 py-3 sm:px-4">
-                      Ostatnia zmiana ceny <br className="hidden sm:block" />
+                      Ostatnia zmiana ceny{' '}
+                      <br className="hidden sm:block" />
                       <span className="text-[10px] normal-case text-slate-500">
                         w okresie ostatnich 30 miesięcy
                       </span>
@@ -560,8 +636,10 @@ const DeveloperOfferPage: React.FC = () => {
                     return (
                       <tr
                         key={apt.id}
-                        className={`border-b border-white/5 transition hover:bg-slate-800/70 ${
-                          idx % 2 === 0 ? 'bg-slate-900/60' : 'bg-slate-900/40'
+                        className={`border-b border-slate-700/60 transition hover:bg-slate-700/60 ${
+                          idx % 2 === 0
+                            ? COLOR_TABLE_ROW_EVEN
+                            : COLOR_TABLE_ROW_ODD
                         }`}
                       >
                         <td className="px-3 py-3 font-medium text-slate-50 sm:px-4">
@@ -595,10 +673,17 @@ const DeveloperOfferPage: React.FC = () => {
                                 {formatDate(apt.lastPriceChange.date)}
                               </div>
                               <div className="text-[11px] text-slate-400">
-                                Poprzednia cena: {formatCurrency(apt.lastPriceChange.previousPrice)}
+                                Poprzednia cena:{' '}
+                                {formatCurrency(
+                                  apt.lastPriceChange.previousPrice
+                                )}
                               </div>
                               <div className="text-[11px] text-emerald-300">
-                                Różnica: {formatCurrency(apt.price - apt.lastPriceChange.previousPrice)}
+                                Różnica:{' '}
+                                {formatCurrency(
+                                  apt.price -
+                                    apt.lastPriceChange.previousPrice
+                                )}
                               </div>
                             </div>
                           ) : (
@@ -621,25 +706,26 @@ const DeveloperOfferPage: React.FC = () => {
               </table>
             </div>
 
-            <div className="border-t border-white/5 bg-slate-900/80 px-4 py-3 text-[11px] text-slate-400 sm:px-5">
+            <div className="border-t border-slate-700/60 bg-slate-900/80 px-4 py-3 text-[11px] text-slate-400 sm:px-5">
               {apartments.legalNote}
             </div>
           </div>
         </section>
 
+        {/* CONTACT */}
         <section id="contact" className="scroll-mt-24 py-10 md:py-14">
           <div className="grid gap-10 md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
             <div>
               <h2 className="text-2xl font-semibold md:text-3xl">
                 {contact.sectionTitle}
               </h2>
-              <p className="mt-2 max-w-xl text-sm text-slate-300">
+              <p className="mt-2 max-w-xl text-sm text-slate-200">
                 {contact.sectionSubtitle}
               </p>
 
               <form
                 onSubmit={handleFormSubmit}
-                className="mt-5 space-y-4 rounded-2xl border border-white/5 bg-slate-900/80 p-4 sm:p-5"
+                className={`mt-5 space-y-4 rounded-2xl border ${COLOR_CARD_BORDER} ${COLOR_CARD_BG} p-4 sm:p-5`}
               >
                 <div className="grid gap-3 sm:grid-cols-2">
                   <div className="space-y-1.5">
@@ -650,9 +736,12 @@ const DeveloperOfferPage: React.FC = () => {
                       type="text"
                       value={formState.name}
                       onChange={(e) =>
-                        setFormState((prev) => ({ ...prev, name: e.target.value }))
+                        setFormState((prev) => ({
+                          ...prev,
+                          name: e.target.value,
+                        }))
                       }
-                      className="w-full rounded-xl border border-white/10 bg-slate-900/60 px-3 py-2 text-sm text-slate-50 outline-none ring-emerald-400/40 placeholder:text-slate-500 focus:border-emerald-400/60 focus:ring-2"
+                      className="w-full rounded-xl border border-slate-700/70 bg-slate-900/60 px-3 py-2 text-sm text-slate-50 outline-none ring-emerald-400/40 placeholder:text-slate-500 focus:border-emerald-400/60 focus:ring-2"
                       placeholder="Jan Kowalski"
                     />
                   </div>
@@ -664,9 +753,12 @@ const DeveloperOfferPage: React.FC = () => {
                       type="text"
                       value={formState.email}
                       onChange={(e) =>
-                        setFormState((prev) => ({ ...prev, email: e.target.value }))
+                        setFormState((prev) => ({
+                          ...prev,
+                          email: e.target.value,
+                        }))
                       }
-                      className="w-full rounded-xl border border-white/10 bg-slate-900/60 px-3 py-2 text-sm text-slate-50 outline-none ring-emerald-400/40 placeholder:text-slate-500 focus:border-emerald-400/60 focus:ring-2"
+                      className="w-full rounded-xl border border-slate-700/70 bg-slate-900/60 px-3 py-2 text-sm text-slate-50 outline-none ring-emerald-400/40 placeholder:text-slate-500 focus:border-emerald-400/60 focus:ring-2"
                       placeholder="jan.kowalski@example.com"
                     />
                   </div>
@@ -679,10 +771,13 @@ const DeveloperOfferPage: React.FC = () => {
                   <textarea
                     value={formState.message}
                     onChange={(e) =>
-                      setFormState((prev) => ({ ...prev, message: e.target.value }))
+                      setFormState((prev) => ({
+                        ...prev,
+                        message: e.target.value,
+                      }))
                     }
                     rows={4}
-                    className="w-full rounded-xl border border-white/10 bg-slate-900/60 px-3 py-2 text-sm text-slate-50 outline-none ring-emerald-400/40 placeholder:text-slate-500 focus:border-emerald-400/60 focus:ring-2"
+                    className="w-full rounded-xl border border-slate-700/70 bg-slate-900/60 px-3 py-2 text-sm text-slate-50 outline-none ring-emerald-400/40 placeholder:text-slate-500 focus:border-emerald-400/60 focus:ring-2"
                     placeholder="Napisz, które mieszkanie Cię interesuje lub kiedy chcesz się spotkać..."
                   />
                 </div>
@@ -692,35 +787,36 @@ const DeveloperOfferPage: React.FC = () => {
                 )}
                 {formSubmitted && !formError && (
                   <p className="text-xs text-emerald-300">
-                    Dziękujemy za wiadomość! Skontaktujemy się z Tobą tak szybko, jak
-                    to możliwe.
+                    Dziękujemy za wiadomość! Skontaktujemy się z Tobą tak szybko,
+                    jak to możliwe.
                   </p>
                 )}
 
                 <div className="flex flex-wrap items-center gap-3">
-                  <button
-                    type="submit"
-                    className={primaryButtonClass}
-                  >
+                  <button type="submit" className={primaryButtonClass}>
                     Wyślij wiadomość
                   </button>
                   <p className="text-[11px] text-slate-500">
-                    Wysyłając formularz wyrażasz zgodę na kontakt w sprawie oferty
-                    mieszkaniowej.
+                    Wysyłając formularz wyrażasz zgodę na kontakt w sprawie
+                    oferty mieszkaniowej.
                   </p>
                 </div>
               </form>
             </div>
 
             <div className="space-y-4">
-              <div className="rounded-2xl border border-white/5 bg-slate-900/80 p-4 text-sm text-slate-200">
+              <div
+                className={`rounded-2xl border ${COLOR_CARD_BORDER} ${COLOR_CARD_BG} p-4 text-sm text-slate-200`}
+              >
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
                   Biuro sprzedaży
                 </p>
                 <p className="mt-1 font-semibold text-slate-50">
                   {contact.salesOfficeName}
                 </p>
-                <p className="mt-1 text-sm text-slate-200">{contact.address}</p>
+                <p className="mt-1 text-sm text-slate-200">
+                  {contact.address}
+                </p>
 
                 <div className="mt-3 space-y-1 text-sm">
                   <p>
@@ -773,10 +869,14 @@ const DeveloperOfferPage: React.FC = () => {
         </section>
       </main>
 
-      <footer className="border-t border-white/5 bg-slate-900/95 py-6 text-xs text-slate-400">
+      <footer
+        className={`border-t ${COLOR_FOOTER_BORDER} ${COLOR_FOOTER_BG} py-6 text-xs text-slate-400`}
+      >
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <p className="font-medium text-slate-200">{developer.legalName}</p>
+            <p className="font-medium text-slate-200">
+              {developer.legalName}
+            </p>
             <p className="text-[11px] text-slate-500">
               {developer.address} · NIP: {developer.nip}
               {developer.krs && ` · KRS: ${developer.krs}`}
